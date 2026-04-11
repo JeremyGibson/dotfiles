@@ -1,0 +1,22 @@
+-- Custom Go plugin configuration
+-- The Go extras are imported in lazy.lua
+-- Add any custom Go plugin overrides here
+return {
+  -- Example: override gopls settings
+  -- {
+  --   "neovim/nvim-lspconfig",
+  --   opts = {
+  --     servers = {
+  --       gopls = {
+  --         settings = {
+  --           gopls = {
+  --             analyses = {
+  --               unusedparams = true,
+  --             },
+  --           },
+  --         },
+  --       },
+  --     },
+  --   },
+  -- },
+}

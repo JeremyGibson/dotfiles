@@ -1,0 +1,9 @@
+
+-- Enable folding for htmldjango using UFO
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "htmldjango",
+  callback = function()
+    vim.opt_local.foldlevel = 99
+    -- UFO handles the method and expr
+  end,
+})

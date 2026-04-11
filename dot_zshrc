@@ -1,0 +1,47 @@
+# Use emacs keybindings even if our EDITOR is set to vi
+bindkey -e
+
+# Keep 1000 lines of history within the shell and save it to ~/.zsh_history:
+HISTSIZE=1000
+SAVEHIST=1000
+HISTFILE=~/.zsh_history
+
+# Completion
+fpath=(~/.zsh/completion $fpath)
+autoload -Uz compinit
+compinit
+
+# Aliases
+alias ls="eza -a --long"
+alias gs="git status"
+alias gcv="git commit --verbose"
+alias allow="direnv allow ."
+alias k="kubectl"
+
+dc() {
+  docker compose "$@"
+}
+
+
+eval "$(starship init zsh)"
+
+. "$HOME/.local/bin/env"
+
+eval "$(uv generate-shell-completion zsh)"
+
+export PATH="$PATH:/opt/nvim-linux-x86_64/bin:/f/archive/tools"
+export PATH="$PATH:$HOME/.local/share/flatpak/exports/bin:/var/lib/flatpak/exports/bin"
+
+eval "$(direnv hook zsh)"
+
+source ~/.secrets
+
+export KUBECONFIG="$HOME/.kube/config"
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+
+# bun
+[ -s "/home/jeremy/.bun/_bun" ] && source "/home/jeremy/.bun/_bun"
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
