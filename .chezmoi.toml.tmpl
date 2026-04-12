@@ -1,0 +1,12 @@
+{{ if not (env "IN_DEVCONTAINER") -}}
+encryption = "age"
+
+[age]
+  identity = "~/.config/age/key.txt"
+  recipient = "age15wsv6vz5azkn34amc0a0kqsv3lzm9w6fa7m63thklx943tn8aggq35tw34"
+
+{{ end -}}
+
+[edit]
+  command = "nvim"
+
