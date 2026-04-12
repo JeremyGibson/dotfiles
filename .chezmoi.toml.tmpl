@@ -1,4 +1,4 @@
-{{ if not (env "IN_DEVCONTAINER") -}}
+{{ if stat (joinPath .chezmoi.homeDir ".config/age/key.txt") -}}
 encryption = "age"
 
 [age]
