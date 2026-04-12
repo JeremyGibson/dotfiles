@@ -1,2 +1,3 @@
 #!/bin/sh
-chezmoi init --apply https://github.com/JeremyGibson/dotfiles.git
+chezmoi init https://github.com/JeremyGibson/dotfiles.git
+chezmoi apply --keep-going
