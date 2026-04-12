@@ -1,4 +1,2 @@
 #!/bin/sh
-cd "$(dirname "$0")"
-chezmoi init --source="$(pwd)"
-chezmoi init --apply --keep-going
+chezmoi init --apply https://github.com/JeremyGibson/dotfiles.git
