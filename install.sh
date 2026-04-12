@@ -1,2 +1,4 @@
 #!/bin/sh
-chezmoi init --apply --source="$(cd "$(dirname "$0")" && pwd)"
+cd "$(dirname "$0")"
+chezmoi init --source="$(pwd)"
+chezmoi init --apply --keep-going
